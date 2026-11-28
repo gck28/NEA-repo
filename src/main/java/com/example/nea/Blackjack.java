@@ -7,14 +7,61 @@ import javafx.scene.input.KeyEvent;
 import java.io.IOException;
 import java.util.*;
 
+
+class BlackjackHand extends Hand{
+    public BlackjackHand(int hand_x_pos) {
+        super(hand_x_pos);
+    }
+
+    // find total of the hand
+    public void find_total(){
+        assert hand != null;
+        total = 0;
+        ace_count = 0;
+        for (Card card : hand) {
+            total += card.value;
+
+            // if the number is 1, then an ace is in the deck, so increment ace_count and add 1 to total
+            if (card.number == 1){
+                ace_count += 1;
+                total += 1; // now value of ace is 11
+            }
+        }
+
+        total = ace_correction();
+
+        // determine if hand is still in or not
+        if (total > 21){
+            hand_in = false;
+            System.out.println("bust");
+        }
+
+        else if (total == 21){
+            hand_in = false;
+            System.out.println("Blackjack");
+        }
+    }
+
+    // checks to see if the ace can be 11 instead of 1
+    public int ace_correction(){
+        for (int i = 0; i < ace_count; i++) {
+            if (total > 21){
+                total -= 10;
+            }
+        }
+        return total;
+    }
+
+}
+
 public class Blackjack extends CardGames {
     public Blackjack(Main main){
         super(main);
     }
 
-    Hand player_hand;
-    Hand bot1_hand;
-    Hand bot2_hand;
+    BlackjackHand player_hand;
+    BlackjackHand bot1_hand;
+    BlackjackHand bot2_hand;
 
     Boolean player_moved = false;
 
@@ -23,17 +70,20 @@ public class Blackjack extends CardGames {
         super.playGame();
 
         // three players, player + 2 bots
-        player_hand = new Hand(337);
-        bot1_hand = new Hand(577);
-        bot2_hand = new Hand(817);
+        player_hand = new BlackjackHand(337);
+        bot1_hand = new BlackjackHand(577);
+        bot2_hand = new BlackjackHand(817);
 
         for (int i = 0; i < 2; i++) {
-            player_hand.hand.add(move_deal_card(player_hand));
+            move_deal_card(player_hand);
             System.out.println("Dealt to player");
-            bot1_hand.hand.add(move_deal_card(bot1_hand));
+            System.out.println(player_hand.total);
+            move_deal_card(bot1_hand);
             System.out.println("Dealt to bot1");
-            bot2_hand.hand.add(move_deal_card(bot2_hand));
+            System.out.println(bot1_hand.total);
+            move_deal_card(bot2_hand);
             System.out.println("Dealt to bot2");
+            System.out.println(bot2_hand.total);
         }
         scene.setOnKeyPressed(this::move_made);
 
@@ -59,8 +109,9 @@ public class Blackjack extends CardGames {
 
     private void move_made(KeyEvent event){
         if (event.getCode() == KeyCode.H){
-            player_hand.hand.add(move_deal_card(player_hand));
+            move_deal_card(player_hand);
             System.out.println("Dealt to player");
+            System.out.println(player_hand.total);
         } else if (event.getCode() == KeyCode.S){
             player_hand.hand_in = false;
         }
@@ -70,15 +121,23 @@ public class Blackjack extends CardGames {
 
     private void bot_moves() {
             if (bot1_hand.hand_in){
-                bot1_hand.hand.add(move_deal_card(bot1_hand));
+                move_deal_card(bot1_hand);
                 System.out.println("Dealt to bot1");
+                System.out.println(bot1_hand.total);
             }
             if (bot2_hand.hand_in){
-                bot2_hand.hand.add(move_deal_card(bot2_hand));
+                move_deal_card(bot2_hand);
                 System.out.println("Dealt to bot2");
+                System.out.println(bot2_hand.total);
             }
     }
 
-    @Override
 
+    @Override
+    public void move_deal_card(Hand hand) {
+        BlackjackHand blackjackHand = (BlackjackHand) hand;
+        super.move_deal_card(blackjackHand);
+
+        blackjackHand.find_total();
+    }
 }

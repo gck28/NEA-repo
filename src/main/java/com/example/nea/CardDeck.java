@@ -24,7 +24,7 @@ public class CardDeck {
         ArrayList<Card> deck = new ArrayList<>();
 
         // Hearts
-        deck.add(new Card(1, "heart", 1, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/A_heart.png")))));
+        deck.add(new Card(1, "heart", 10, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/A_heart.png")))));
         deck.add(new Card(2, "heart", 2, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/2_heart.png")))));
         deck.add(new Card(3, "heart", 3, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/3_heart.png")))));
         deck.add(new Card(4, "heart", 4, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/4_heart.png")))));
@@ -39,7 +39,7 @@ public class CardDeck {
         deck.add(new Card(13, "heart", 10, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/K_heart.png")))));
 
         // Diamonds
-        deck.add(new Card(1, "diamond", 1, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/A_diamond.png")))));
+        deck.add(new Card(1, "diamond", 10, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/A_diamond.png")))));
         deck.add(new Card(2, "diamond", 2, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/2_diamond.png")))));
         deck.add(new Card(3, "diamond", 3, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/3_diamond.png")))));
         deck.add(new Card(4, "diamond", 4, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/4_diamond.png")))));
@@ -54,7 +54,7 @@ public class CardDeck {
         deck.add(new Card(13, "diamond", 10, "Red", new ImageView(new Image(new FileInputStream("Assets/Cards/K_diamond.png")))));
 
         // Clubs
-        deck.add(new Card(1, "club", 1, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/A_club.png")))));
+        deck.add(new Card(1, "club", 10, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/A_club.png")))));
         deck.add(new Card(2, "club", 2, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/2_club.png")))));
         deck.add(new Card(3, "club", 3, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/3_club.png")))));
         deck.add(new Card(4, "club", 4, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/4_club.png")))));
@@ -69,7 +69,7 @@ public class CardDeck {
         deck.add(new Card(13, "club", 10, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/K_club.png")))));
 
         // Spades
-        deck.add(new Card(1, "spade", 1, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/A_spade.png")))));
+        deck.add(new Card(1, "spade", 10, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/A_spade.png")))));
         deck.add(new Card(2, "spade", 2, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/2_spade.png")))));
         deck.add(new Card(3, "spade", 3, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/3_spade.png")))));
         deck.add(new Card(4, "spade", 4, "Black", new ImageView(new Image(new FileInputStream("Assets/Cards/4_spade.png")))));

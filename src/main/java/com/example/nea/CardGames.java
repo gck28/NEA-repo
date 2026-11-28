@@ -73,7 +73,7 @@ class CardGames {
         root.getChildren().addAll(bg.canvas, card_back);        // add background and card back to the root
     }
 
-    public Card move_deal_card(Hand hand) {
+    public void move_deal_card(Hand hand) {
 
         Card card = card_deck.dealCard();
 
@@ -93,7 +93,7 @@ class CardGames {
             playTransition();
         }
 
-        return card;
+        hand.hand.add(card);
     }
 
     // play a transition
@@ -123,9 +123,6 @@ class CardGames {
         stretch.setToX(1);
         SequentialTransition squash_stretch = new SequentialTransition(squash, stretch);
 
-
-        System.out.println("Flipped the card");
-
         return new SequentialTransition(squash_stretch);
     }
 
@@ -134,8 +131,6 @@ class CardGames {
         TranslateTransition move = new TranslateTransition(Duration.seconds(1), card_image);
         move.setToX(x - card_deck.deck.getFirst().x_coordinate);
         move.setToY(y - card_deck.deck.getFirst().y_coordinate);
-
-        System.out.println("moved card");
 
         return  new SequentialTransition(move);
     }
