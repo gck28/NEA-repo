@@ -7,8 +7,8 @@ import javafx.scene.input.KeyEvent;
 import java.io.IOException;
 import java.util.*;
 
-
-class BlackjackHand extends Hand{
+// create an inherited class of hand for blackjack, with functions to calculate the total
+class BlackjackHand extends Hand {
     public BlackjackHand(int hand_x_pos) {
         super(hand_x_pos);
     }
@@ -62,8 +62,9 @@ public class Blackjack extends CardGames {
     BlackjackHand player_hand;
     BlackjackHand bot1_hand;
     BlackjackHand bot2_hand;
+    BlackjackHand house_hand;
 
-    Boolean player_moved = false;
+    Boolean player_moved = true;
 
     @Override
     public void playGame() throws IOException, InterruptedException {
@@ -74,6 +75,7 @@ public class Blackjack extends CardGames {
         bot1_hand = new BlackjackHand(577);
         bot2_hand = new BlackjackHand(817);
 
+        // deal each 2 cards
         for (int i = 0; i < 2; i++) {
             move_deal_card(player_hand);
             System.out.println("Dealt to player");
@@ -85,16 +87,17 @@ public class Blackjack extends CardGames {
             System.out.println("Dealt to bot2");
             System.out.println(bot2_hand.total);
         }
+        player_moved = false;
         scene.setOnKeyPressed(this::move_made);
 
         // timer to execute the game
         AnimationTimer main_timer = new AnimationTimer() {
             @Override
             public void handle(long l) {
-                if (player_hand.hand_in){
+                if (player_hand.hand_in){ // if the player has made a move then force bots to move
                     if (player_moved){
+                        player_moved = false; // lock player movements so that they can only move after bots have moved
                         bot_moves();
-                        player_moved = false;
                     }
                 } else{
                     bot_moves();
@@ -103,12 +106,14 @@ public class Blackjack extends CardGames {
         };
         main_timer.start();
 
-        //TODO bot move, create a dictionary with totals and probability of a hit, which decides what the bot will do, then deal the card.
 
     }
 
+    //TODO bot move, create a dictionary with totals and probability of a hit, which decides what the bot will do, then deal the card.
+
+    // deal to player if they press h
     private void move_made(KeyEvent event){
-        if (event.getCode() == KeyCode.H){
+        if ((event.getCode() == KeyCode.H) && (player_moved == false)){
             move_deal_card(player_hand);
             System.out.println("Dealt to player");
             System.out.println(player_hand.total);
@@ -119,6 +124,7 @@ public class Blackjack extends CardGames {
         player_moved = true;
     }
 
+    // move bots after the player has moved
     private void bot_moves() {
             if (bot1_hand.hand_in){
                 move_deal_card(bot1_hand);
@@ -138,6 +144,7 @@ public class Blackjack extends CardGames {
         BlackjackHand blackjackHand = (BlackjackHand) hand;
         super.move_deal_card(blackjackHand);
 
+        // add total calculation for blackjack game
         blackjackHand.find_total();
     }
 }
