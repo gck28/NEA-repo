@@ -66,7 +66,6 @@ class CardGames {
         card_back = new ImageView(new Image(new FileInputStream("Assets/Cards/back_of_card.png")));
         card_back.setPreserveRatio(true);
         card_back.setFitWidth(75);
-        System.out.println(card_deck.deck.getFirst().x_coordinate);
         card_back.setX(card_deck.deck.getFirst().x_coordinate);
         card_back.setY(card_deck.deck.getFirst().y_coordinate);
 
@@ -77,9 +76,9 @@ class CardGames {
 
         Card card = card_deck.dealCard();
 
-        ImageView card_image = new ImageView(card_back.getImage());
-        card_image.setX(card_deck.deck.getFirst().x_coordinate);
-        card_image.setY(card_deck.deck.getFirst().y_coordinate);
+        ImageView card_image = new ImageView(card.card_back.getImage());
+        card_image.setX(card.x_coordinate);
+        card_image.setY(card.y_coordinate);
         card_image.setPreserveRatio(true);
         card_image.setFitWidth(75);
 
