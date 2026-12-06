@@ -1,6 +1,8 @@
 package com.example.nea;
 
 import javafx.animation.AnimationTimer;
+import javafx.animation.SequentialTransition;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
@@ -142,9 +144,26 @@ public class Blackjack extends CardGames {
     @Override
     public void move_deal_card(Hand hand) {
         BlackjackHand blackjackHand = (BlackjackHand) hand;
-        super.move_deal_card(blackjackHand);
+        Card card = card_deck.dealCard();
 
-        // add total calculation for blackjack game
+        ImageView card_image_view = new ImageView(card.card_back.getImage());
+        card_image_view.setX(card.x_coordinate);
+        card_image_view.setY(card.y_coordinate);
+        card_image_view.setPreserveRatio(true);
+        card_image_view.setFitWidth(75);
+
+        root.getChildren().add(card_image_view);
+        card_image_view.toFront();
+
+        move_card(card_image_view, hand.hand_x_pos+hand.hand.size()*15, 400);
+        flip_card(card_image_view, card.card_image);
+
+        if (!is_transitioning){
+            playTransition();
+        }
+
+        hand.hand.add(card);
+
         blackjackHand.find_total();
     }
 }

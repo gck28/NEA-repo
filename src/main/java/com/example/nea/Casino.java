@@ -19,6 +19,7 @@ public class Casino {
     Scene scene;
 
     CardGames blackjack;
+    CardGames poker;
 
     Player player;
 
@@ -60,11 +61,17 @@ public class Casino {
 
         game_tables.add(blackjack_table);
 
+        // create two classes for the poker table on the main scene that is interacted with and the actual game that gets switched to
+        poker = new Poker(main);
+        Tables poker_table = new Tables(this, "Assets/GameTableSprites/test_blackjack.png", poker.scene, 500, 500);
+
+        game_tables.add(poker_table);
+
         // display the player
         player.sprite.setX(player.map_x*bg.tile_width);
         player.sprite.setY(player.map_y*bg.tile_width);
 
-        root.getChildren().addAll(bg.canvas, player.sprite, blackjack_table.sprite);
+        root.getChildren().addAll(bg.canvas, player.sprite, blackjack_table.sprite, poker_table.sprite);
 
 
         AnimationTimer timer = new AnimationTimer() {

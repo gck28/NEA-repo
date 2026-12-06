@@ -19,6 +19,12 @@ public class Poker extends CardGames {
     public void playGame() throws IOException, InterruptedException {
         super.playGame();
 
+        player_pocket = new Hand(337);
+        bot1_pocket = new Hand(577);
+        bot2_pocket = new Hand(817);
+
+        move_deal_card(player_pocket);
+
         flip_card(player_pocket.hand.get(0).card_image, card_back);
 
 

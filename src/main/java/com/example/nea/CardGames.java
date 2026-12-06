@@ -85,19 +85,13 @@ class CardGames {
         root.getChildren().add(card_image);
         card_image.toFront();
 
-        SequentialTransition move_deal = new SequentialTransition(move_card(card_image, hand.hand_x_pos+hand.hand.size()*15, 400), flip_card(card_image, card.card_image));
-        transitions_queue.add(move_deal);
-
-        if (!is_transitioning){
-            playTransition();
-        }
+        move_card(card_image, hand.hand_x_pos+hand.hand.size()*15, 400);
 
         hand.hand.add(card);
     }
 
     // play a transition
     public void playTransition(){
-
         if (transitions_queue.isEmpty()){
             is_transitioning = false;
         } else{
@@ -109,28 +103,37 @@ class CardGames {
             });
             transition.play();
         }
+
     }
 
     // flip the card
-    public SequentialTransition flip_card(ImageView card_image, ImageView card_front) {
-        ScaleTransition squash = new ScaleTransition(Duration.seconds(0.25), card_image);
+    public void flip_card(ImageView card_image_view, ImageView card_front) {
+        ScaleTransition squash = new ScaleTransition(Duration.seconds(0.25), card_image_view);
         squash.setToX(0);
         squash.setOnFinished(event -> {
-            card_image.setImage(card_front.getImage());
+            card_image_view.setImage(card_front.getImage());
         });
-        ScaleTransition stretch = new ScaleTransition(Duration.millis(0.25), card_image);
+        ScaleTransition stretch = new ScaleTransition(Duration.millis(0.25), card_image_view);
         stretch.setToX(1);
         SequentialTransition squash_stretch = new SequentialTransition(squash, stretch);
 
-        return new SequentialTransition(squash_stretch);
+        transitions_queue.add(squash_stretch);
+
+        if (!is_transitioning) {
+            playTransition();
+        }
     }
 
     // move card
-    public SequentialTransition move_card(ImageView card_image, int x, int y){
+    public void move_card(ImageView card_image, int x, int y){
         TranslateTransition move = new TranslateTransition(Duration.seconds(1), card_image);
         move.setToX(x - card_deck.deck.getFirst().x_coordinate);
         move.setToY(y - card_deck.deck.getFirst().y_coordinate);
 
-        return  new SequentialTransition(move);
+        transitions_queue.add(new SequentialTransition(move));
+
+        if (!is_transitioning){
+            playTransition();
+        }
     }
 }
