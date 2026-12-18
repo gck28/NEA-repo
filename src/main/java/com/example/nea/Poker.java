@@ -24,6 +24,9 @@ public class Poker extends CardGames {
         bot2_pocket = new Hand(817);
 
         move_deal_card(player_pocket);
+        move_deal_card(bot1_pocket);
+        move_deal_card(bot2_pocket);
+
 
         flip_card(player_pocket.hand.get(0).card_image, card_back);
 

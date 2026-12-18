@@ -78,16 +78,8 @@ public class Casino {
             @Override
             public void handle(long l) {
                 // calculate camera x and y coordinates relative to player
-                cam_x = (int) (player.map_x - ((double) main.width /2));
-                cam_y = (int) (player.map_y - ((double) main.height /2));
-
-                // calculate maximum camera positions for bound checking
-                int max_cam_x = (bg.tilemap.getFirst().size()*bg.tile_width) - main.width;
-                int max_cam_y = (bg.tilemap.size()*bg.tile_width) - main.height;
-
-                // adjust camera in case it forces the displayed background to go beyond the given walls.
-                cam_x = checkCam(cam_x, max_cam_x);
-                cam_y = checkCam(cam_y, max_cam_y);
+                cam_x = cam((int) player.map_x, main.width);
+                cam_y = cam((int) player.map_y, main.height);
 
                 // update the player's position
                 player.updatePlayer(cam_x, cam_y); // handle player movement and collision
@@ -115,6 +107,19 @@ public class Casino {
                 if (e_pressed && is_interacting){
                     main.switchScene(player.activated_table.scene);
                 }
+            }
+
+            private int cam(int player_cords, int scene_dimension){
+                // calculate camera x and y coordinates relative to player
+                int cam = (int) (player_cords - ((double) scene_dimension /2));
+
+                // calculate maximum camera positions for bound checking
+                int max_cam = (bg.tilemap.getFirst().size()*bg.tile_width) - scene_dimension;
+
+                // adjust camera in case it forces the displayed background to go beyond the given walls.
+                cam = checkCam(cam, max_cam);
+                
+                return cam;
             }
 
 
