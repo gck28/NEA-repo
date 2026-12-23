@@ -85,7 +85,7 @@ class CardGames {
         root.getChildren().add(card_image);
         card_image.toFront();
 
-        move_card(card_image, hand.hand_x_pos+hand.hand.size()*15, 400);
+        move_card(card_image, hand.hand_x_pos+hand.hand.size()*15, hand.hand_y_pos);
 
         hand.hand.add(card);
     }
