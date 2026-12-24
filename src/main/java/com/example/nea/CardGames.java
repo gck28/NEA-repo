@@ -76,16 +76,18 @@ class CardGames {
 
         Card card = card_deck.dealCard();
 
-        ImageView card_image = new ImageView(card.card_back.getImage());
-        card_image.setX(card.x_coordinate);
-        card_image.setY(card.y_coordinate);
-        card_image.setPreserveRatio(true);
-        card_image.setFitWidth(75);
+        ImageView card_image_view = new ImageView(card.card_back);
+        card.card_image_view = card_image_view;
 
-        root.getChildren().add(card_image);
-        card_image.toFront();
+        card_image_view.setX(card.x_coordinate);
+        card_image_view.setY(card.y_coordinate);
+        card_image_view.setPreserveRatio(true);
+        card_image_view.setFitWidth(75);
 
-        move_card(card_image, hand.hand_x_pos+hand.hand.size()*15, hand.hand_y_pos);
+        root.getChildren().add(card_image_view);
+        card_image_view.toFront();
+
+        move_card(card_image_view, hand.hand_x_pos+hand.hand.size()*15, hand.hand_y_pos);
 
         hand.hand.add(card);
     }
@@ -107,14 +109,16 @@ class CardGames {
     }
 
     // flip the card
-    public void flip_card(ImageView card_image_view, ImageView card_front) {
+    public void flip_card(Card card) {
+        ImageView card_image_view = card.card_image_view;
         ScaleTransition squash = new ScaleTransition(Duration.seconds(0.25), card_image_view);
         squash.setToX(0);
         squash.setOnFinished(event -> {
-            card_image_view.setImage(card_front.getImage());
+            card_image_view.setImage(card.card_front);
         });
         ScaleTransition stretch = new ScaleTransition(Duration.millis(0.25), card_image_view);
         stretch.setToX(1);
+
         SequentialTransition squash_stretch = new SequentialTransition(squash, stretch);
 
         transitions_queue.add(squash_stretch);

@@ -65,7 +65,6 @@ public class Blackjack extends CardGames {
     BlackjackHand bot2_hand;
     BlackjackHand house_hand;
 
-    Boolean timer_running = true;
     AnimationTimer main_timer;
     Boolean player_move = false;
 
@@ -78,6 +77,10 @@ public class Blackjack extends CardGames {
         bot1_hand = new BlackjackHand(577, 400);
         bot2_hand = new BlackjackHand(817, 400);
         house_hand = new BlackjackHand(547, 120);
+
+        // deal house cards
+        move_deal_card(house_hand);
+        super.move_deal_card(house_hand);
 
         // deal each 2 cards
         for (int i = 0; i < 2; i++) {
@@ -115,18 +118,11 @@ public class Blackjack extends CardGames {
                 } else {
                     this.stop();
                     System.out.println("All are bust or stood");
-                    move_deal_card(house_hand);
-
+                    flip_card(house_hand.hand.getLast());
                 }
-
             }
         };
         main_timer.start();
-
-
-
-
-
     }
 
     //TODO bot move, create a dictionary with totals and probability of a hit, which decides what the bot will do, then deal the card.
@@ -185,10 +181,11 @@ public class Blackjack extends CardGames {
     // override move_deal_card so that total gets re-calculated after every move
     @Override
     public void move_deal_card(Hand hand) {
+        // create a blackjack hand
         BlackjackHand blackjackHand = (BlackjackHand) hand;
         Card card = card_deck.dealCard();
 
-        ImageView card_image_view = new ImageView(card.card_back.getImage());
+        ImageView card_image_view = card.card_image_view;
         card_image_view.setX(card.x_coordinate);
         card_image_view.setY(card.y_coordinate);
         card_image_view.setPreserveRatio(true);
@@ -198,7 +195,9 @@ public class Blackjack extends CardGames {
         card_image_view.toFront();
 
         move_card(card_image_view, hand.hand_x_pos+hand.hand.size()*15, hand.hand_y_pos);
-        flip_card(card_image_view, card.card_image);
+
+        // flip card as well
+        flip_card(card);
 
         if (!is_transitioning){
             playTransition();
@@ -206,6 +205,7 @@ public class Blackjack extends CardGames {
 
         hand.hand.add(card);
 
+        // find the new total after dealing another card
         blackjackHand.find_total();
     }
 }
