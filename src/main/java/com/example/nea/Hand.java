@@ -2,7 +2,7 @@ package com.example.nea;
 
 import java.util.ArrayList;
 
-class Hand {
+public class Hand {
     ArrayList<Card> hand;
     boolean hand_in;
     int total = 0;
